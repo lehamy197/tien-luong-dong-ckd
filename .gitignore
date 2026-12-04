@@ -1,0 +1,26 @@
+# ---- Dữ liệu người bệnh và kết quả mức người bệnh: KHÔNG đưa lên GitHub ----
+du_lieu_goc/
+du_lieu_lon_xon/
+ket_qua/
+ket_qua_phan_tich/
+khoa_lien_ket_KHONG_CHIA_SE/
+khoa_cu_XOA_SAU/
+*.pdf
+*.xls
+*.xlsx
+gui_cho_claude.txt
+chan_doan.txt
+ket_qua_kiem_tra_thu_cong.txt
+
+# ---- Kết quả mô phỏng (lớn; chạy lại được) ----
+*.rds
+ket_qua_v2/*
+!ket_qua_v2/tong_hop.txt
+
+# ---- Tệp tạm của R/RStudio ----
+.RData
+.Rhistory
+.Rproj.user/
+
+# ---- Công cụ rà soát cục bộ: không đưa lên ----
+kiem_tra_truoc_khi_dang.R
