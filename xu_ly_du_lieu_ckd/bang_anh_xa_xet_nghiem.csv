@@ -1,0 +1,39 @@
+thu_tu,ma_chuan,mau_regex,don_vi,min_hop_ly,max_hop_ly,mo_ta
+1,_bo_qua_,^(dien giai do|tong phan tich te bao mau|tong phan tich nuoc tieu|xet nghiem te bao)\b,,,,Dong tieu de cua nhom xet nghiem (khong co ket qua)
+2,acr,micro ?albumin|\(acr\)|albumin ?/ ?creatinin|\bmau \(micro,mg/g,0,30000,Ty so albumin/creatinin nieu (UACR)
+3,upcr,protein ?/ ?creatinin|\bpcr\b,mg/g,0,50000,Ty so protein/creatinin nieu
+4,creat_nieu,creatinin.*nieu|nieu.*creatinin,umol/L,100,60000,Creatinin nieu
+5,protein_nieu,protein.*nieu|^pro\b|nieu.*protein,g/L,0,50,Protein nieu
+6,glucose_nieu,glucose.*nieu|nieu.*glucose|^glu\b,mmol/L,0,200,Glucose nieu
+7,egfr_bv,loc cau than|\begfr\b,mL/min/1.73m2,1,200,eGFR do phong xet nghiem tu tinh (chi de doi chieu)
+8,cystatin_c,cystatin,mg/L,0.2,10,Cystatin C mau
+9,creat_mau,creatinin,umol/L,15,2500,Creatinin mau
+10,ure,\bure\b|\burea\b,mmol/L,0.5,80,Ure mau
+11,acid_uric,acid uric|axit uric,umol/L,50,1500,Acid uric mau
+12,hba1c,hba1c,%,3,20,HbA1c
+13,glucose,glucose|duong mau,mmol/L,1,60,Glucose mau
+14,ldl_uoc_tinh,ldl.*(uoc tinh|cong thuc),mmol/L,0.1,15,LDL-C uoc tinh bang cong thuc
+15,ldl,\bldl,mmol/L,0.1,15,LDL-C do truc tiep
+16,hdl,\bhdl,mmol/L,0.1,5,HDL-C
+17,triglycerid,triglycerid,mmol/L,0.1,60,Triglycerid
+18,cholesterol,cholesterol,mmol/L,0.5,25,Cholesterol toan phan
+19,ast,\bast\b|\bgot\b,U/L,1,10000,AST
+20,alt,\balt\b|\bgpt\b,U/L,1,10000,ALT
+21,ggt,\bggt\b|gamma ?gt,U/L,1,5000,GGT
+22,albumin_mau,albumin,g/L,10,70,Albumin mau
+23,natri,^natri|^na\+?( |\(|$),mmol/L,100,180,Natri mau
+24,kali,^kali|^k\+?( |\(|$),mmol/L,1.5,9,Kali mau
+25,clo,^clo\b|^cl-?( |\(|$),mmol/L,60,140,Clo mau
+26,tsh,\btsh\b,uIU/mL,0.001,200,TSH
+27,ft4,\bft4\b,pmol/L,1,150,FT4
+28,t3,\bt3\b,nmol/L,0.1,15,T3
+29,vitamin_d,vitamin d|25 ?oh,ng/mL,1,200,25-OH vitamin D
+30,troponin,troponin,ng/L,0,100000,Troponin T hs (dau hieu tham kham cap)
+31,crp,\bcrp\b,mg/L,0,500,CRP (dau hieu tham kham cap)
+32,procalcitonin,procalcitonin,ng/mL,0,500,Procalcitonin (dau hieu tham kham cap)
+33,nt_probnp,bnp,pg/mL,0,100000,NT-proBNP
+34,hgb,^hgb\b|hemoglobin|huyet sac to,g/L,30,250,Hemoglobin
+35,wbc,^wbc\b|bach cau,G/L,0.1,200,Bach cau
+36,plt,^plt\b|tieu cau,G/L,1,2000,Tieu cau
+37,hct,^hct\b,L/L,0.05,0.8,Hematocrit
+38,cbc_khac,^(rbc|mcv|mch|mchc|rdw|mpv|pct|pdw|luc ?%?|lucv|neu ?%|neuv|lym ?%|lymv|mono ?%|monov|eos ?%|eosv|baso ?%|basov)$,,,,Chi so khac cua tong phan tich mau
