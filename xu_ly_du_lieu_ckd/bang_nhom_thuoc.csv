@@ -1,0 +1,25 @@
+nhom,mau_regex,mo_ta
+acei,perindopril|enalapril|lisinopril|captopril|ramipril|imidapril|benazepril|quinapril|fosinopril|zofenopril,Uc che men chuyen
+arb,losartan|valsartan|telmisartan|irbesartan|candesartan|olmesartan|azilsartan|eprosartan,Chen thu the angiotensin II
+arni,sacubitril,Uc che neprilysin + ARB
+sglt2i,empagliflozin|dapagliflozin|canagliflozin|ertugliflozin|sotagliflozin,Uc che SGLT2
+glp1ra,liraglutid|semaglutid|dulaglutid|exenatid|lixisenatid|tirzepatid,Dong van GLP-1 (tirzepatid: GIP/GLP-1)
+insulin,insulin|insulatard|mixtard|lantus|novomix|levemir|humalog|novorapid|toujeo|tresiba|humulin|scilin|wosulin|glargin|aspart|lispro|detemir|degludec|glulisin,Insulin
+metformin,metformin,Metformin
+sulfonylurea,gliclazid|glimepirid|glibenclamid|glipizid|gliquidon,Sulfonylurea
+dpp4i,vildagliptin|sitagliptin|linagliptin|saxagliptin|alogliptin|gemigliptin|evogliptin|teneligliptin,Uc che DPP-4
+tzd,pioglitazon|rosiglitazon,Thiazolidinedione
+acarbose,acarbose|voglibose|miglitol,Uc che alpha-glucosidase
+statin,atorvastatin|rosuvastatin|simvastatin|lovastatin|pravastatin|pitavastatin|fluvastatin,Statin
+fibrat,fenofibrat|gemfibrozil|ciprofibrat|bezafibrat,Fibrat
+ezetimib,ezetimib,Ezetimibe
+ccb,amlodipin|nifedipin|felodipin|lercanidipin|nicardipin|diltiazem|verapamil|lacidipin|benidipin|cilnidipin,Chen kenh canxi
+chen_beta,bisoprolol|metoprolol|nebivolol|carvedilol|atenolol|propranolol,Chen beta
+thiazid,hydrochlorothiazid|indapamid|chlorthalidon|chlorothiazid,Loi tieu thiazide va tuong tu
+loi_tieu_quai,furosemid|torasemid|bumetanid,Loi tieu quai
+mra,spironolacton|eplerenon|finerenon,Khang mineralocorticoid
+nsaid,diclofenac|meloxicam|celecoxib|etoricoxib|ibuprofen|naproxen|piroxicam|ketoprofen|aceclofenac|etodolac|nimesulid|loxoprofen|indomethacin|ketorolac|tenoxicam|lornoxicam,Khang viem khong steroid (doc than)
+aspirin,aspirin|acetylsalicylic,Aspirin
+khang_tieu_cau,clopidogrel|ticagrelor|prasugrel|cilostazol,Khang tieu cau khac
+ppi,omeprazol|esomeprazol|lansoprazol|pantoprazol|rabeprazol|dexlansoprazol,Uc che bom proton
+corticoid,prednisolon|methylprednisolon|dexamethason|hydrocortison|betamethason|prednison,Corticoid toan than

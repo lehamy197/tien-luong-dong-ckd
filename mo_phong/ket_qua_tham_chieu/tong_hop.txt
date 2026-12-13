@@ -1,0 +1,498 @@
+MÔ PHỎNG PHIÊN BẢN 2 — mỗi ô: ước lượng (sai số Monte Carlo); [a-b]: phân vị 2,5-97,5% qua các lần lặp
+Tham số cơ sở: M1 trên nhóm phân tích dọc; huấn luyện không chọn; tập kiểm tra = nhóm mới mắc; hết theo dõi ~ Đều(1, 3) năm; đánh giá từng mốc riêng
+R version 4.5.2 (2025-10-31 ucrt) ; nlme 3.1.168 ; survival 3.8.3 ; mvtnorm 1.3.3 
+
+=== Số lần lặp ===
+Cơ sở                       tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+sigma = 4                      tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+sigma = 10                     tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Khám 3 tháng/lần           tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Khám 6 tháng/lần           tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Tương quan psi = 0,25        tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Tương quan psi = 0,5         tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Lịch khám mang thông tin   tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Quỹ đạo cong              tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Quỹ đạo cong, sd2 = 1,0   tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Huấn luyện N = 1000        tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+Huấn luyện trên nhóm đã chọn tong=500, thanh_cong=500, loi=0, khong_khop_duoc=0
+
+=== Bảng A. pi đối với T* (tập T* > s, không kiểm duyệt): O/E | AUC | độ dốc hiệu chuẩn; tham số ước lượng ===
+--- Cơ sở: sigma_hat=7.23 b1_hat=-1.25 | M2s khớp được=1.000 | psi_hat=0.029 nu_hat=0.10 | LRT<0,05=0.010 | biến cố A/B tập huấn luyện=33.1/41.2
+   s=0   O/E pi=0.99 (0.01)  O/E pi_s=0.99 (0.01)  AUC=0.895 (0.001)  slope=1.04
+   s=0.5 O/E pi=0.99 (0.01)  O/E pi_s=1.00 (0.01)  AUC=0.917 (0.001)  slope=1.04
+   s=1   O/E pi=0.99 (0.01)  O/E pi_s=1.01 (0.01)  AUC=0.928 (0.001)  slope=1.03
+--- sigma = 4: sigma_hat=4.00 b1_hat=-1.27 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=31.8/35.8
+   s=0   O/E pi=0.97 (0.01)  O/E pi_s=-  AUC=0.944 (0.001)  slope=1.09
+   s=0.5 O/E pi=0.98 (0.01)  O/E pi_s=-  AUC=0.948 (0.000)  slope=1.11
+   s=1   O/E pi=0.99 (0.01)  O/E pi_s=-  AUC=0.951 (0.000)  slope=1.09
+--- sigma = 10: sigma_hat=9.99 b1_hat=-1.32 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=35.0/46.5
+   s=0   O/E pi=0.98 (0.01)  O/E pi_s=-  AUC=0.850 (0.001)  slope=1.03
+   s=0.5 O/E pi=0.97 (0.01)  O/E pi_s=-  AUC=0.888 (0.001)  slope=1.03
+   s=1   O/E pi=0.96 (0.01)  O/E pi_s=-  AUC=0.910 (0.001)  slope=1.04
+--- Khám 3 tháng/lần: sigma_hat=7.23 b1_hat=-1.23 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=34.4/47.4
+   s=0   O/E pi=1.01 (0.01)  O/E pi_s=-  AUC=0.893 (0.001)  slope=1.02
+   s=0.5 O/E pi=1.01 (0.01)  O/E pi_s=-  AUC=0.932 (0.001)  slope=1.06
+   s=1   O/E pi=1.01 (0.01)  O/E pi_s=-  AUC=0.942 (0.001)  slope=1.07
+--- Khám 6 tháng/lần: sigma_hat=7.23 b1_hat=-1.29 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=31.4/37.3
+   s=0   O/E pi=0.99 (0.01)  O/E pi_s=-  AUC=0.895 (0.001)  slope=1.05
+   s=0.5 O/E pi=0.98 (0.01)  O/E pi_s=-  AUC=0.904 (0.001)  slope=1.02
+   s=1   O/E pi=0.98 (0.01)  O/E pi_s=-  AUC=0.920 (0.001)  slope=1.03
+--- Tương quan psi = 0,25: sigma_hat=6.74 b1_hat=-1.27 | M2s khớp được=0.968 | psi_hat=0.247 nu_hat=0.23 | LRT<0,05=0.963 | biến cố A/B tập huấn luyện=34.4/40.9
+   s=0   O/E pi=0.88 (0.01)  O/E pi_s=1.01 (0.02)  AUC=0.895 (0.001)  slope=1.03
+   s=0.5 O/E pi=0.82 (0.01)  O/E pi_s=1.01 (0.02)  AUC=0.910 (0.001)  slope=1.04
+   s=1   O/E pi=0.79 (0.01)  O/E pi_s=1.03 (0.02)  AUC=0.920 (0.001)  slope=1.04
+--- Tương quan psi = 0,5: sigma_hat=6.11 b1_hat=-1.27 | M2s khớp được=0.978 | psi_hat=0.480 nu_hat=0.25 | LRT<0,05=0.996 | biến cố A/B tập huấn luyện=35.0/40.3
+   s=0   O/E pi=0.79 (0.01)  O/E pi_s=1.02 (0.02)  AUC=0.895 (0.001)  slope=0.97
+   s=0.5 O/E pi=0.71 (0.01)  O/E pi_s=1.04 (0.02)  AUC=0.905 (0.001)  slope=1.01
+   s=1   O/E pi=0.66 (0.01)  O/E pi_s=1.04 (0.02)  AUC=0.911 (0.001)  slope=0.98
+--- Lịch khám mang thông tin: sigma_hat=7.24 b1_hat=-1.27 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=31.3/43.6
+   s=0   O/E pi=0.98 (0.01)  O/E pi_s=-  AUC=0.893 (0.001)  slope=1.04
+   s=0.5 O/E pi=0.99 (0.01)  O/E pi_s=-  AUC=0.921 (0.001)  slope=1.05
+   s=1   O/E pi=0.99 (0.01)  O/E pi_s=-  AUC=0.933 (0.001)  slope=1.03
+--- Quỹ đạo cong: sigma_hat=7.23 b1_hat=-1.25 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=33.7/41.5
+   s=0   O/E pi=0.92 (0.01)  O/E pi_s=-  AUC=0.894 (0.001)  slope=1.08
+   s=0.5 O/E pi=0.95 (0.01)  O/E pi_s=-  AUC=0.913 (0.001)  slope=1.04
+   s=1   O/E pi=1.02 (0.01)  O/E pi_s=-  AUC=0.921 (0.001)  slope=1.02
+--- Quỹ đạo cong, sd2 = 1,0: sigma_hat=7.22 b1_hat=-1.27 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=33.3/41.0
+   s=0   O/E pi=0.87 (0.01)  O/E pi_s=-  AUC=0.893 (0.001)  slope=1.09
+   s=0.5 O/E pi=0.91 (0.01)  O/E pi_s=-  AUC=0.912 (0.001)  slope=1.11
+   s=1   O/E pi=1.01 (0.01)  O/E pi_s=-  AUC=0.915 (0.001)  slope=1.02
+--- Huấn luyện N = 1000: sigma_hat=7.23 b1_hat=-1.27 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=184.0/228.3
+   s=0   O/E pi=1.02 (0.01)  O/E pi_s=-  AUC=0.894 (0.001)  slope=1.02
+   s=0.5 O/E pi=1.01 (0.01)  O/E pi_s=-  AUC=0.918 (0.001)  slope=1.02
+   s=1   O/E pi=1.02 (0.01)  O/E pi_s=-  AUC=0.929 (0.001)  slope=1.02
+--- Huấn luyện trên nhóm đã chọn: sigma_hat=7.22 b1_hat=-1.46 | M2s khớp được=0.000 | psi_hat=- nu_hat=- | LRT<0,05=- | biến cố A/B tập huấn luyện=10.4/14.8
+   s=0   O/E pi=1.02 (0.02)  O/E pi_s=-  AUC=0.896 (0.001)  slope=0.98
+   s=0.5 O/E pi=0.88 (0.01)  O/E pi_s=-  AUC=0.917 (0.001)  slope=0.96
+   s=1   O/E pi=0.82 (0.01)  O/E pi_s=-  AUC=0.928 (0.001)  slope=0.98
+
+=== Bảng B. Dự báo T_obs (quy tắc A) theo từng mốc, tập nguy cơ T_obs > s và còn theo dõi sau s ===
+O/E_KM = (1 - S_KM(s+w|s)) / trung bình dự báo; O/E_cũ = cách đánh giá cũ trên người 'biết tình trạng';
+AUC và Brier theo trọng số IPCW; IPA = 1 - Brier / Brier của mô hình không biến dự báo
+
+--- Cơ sở
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=891, nguy cơ KM=0.0270, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=1.03 (0.01) [0.57-1.89]  O/E_cũ=1.10 (0.01) [0.60-2.06]  AUC=0.896 (0.001)  Brier=0.0241 (0.0002)  IPA=0.081
+    pi (có tương quan chuỗi) O/E_KM=1.04 (0.01) [0.56-1.94]  O/E_cũ=1.11 (0.01) [0.60-2.12]  AUC=0.896 (0.001)  Brier=0.0242 (0.0002)  IPA=0.081
+    LM Cox, giá trị gần nhất O/E_KM=0.69 (0.01) [0.35-1.68]  O/E_cũ=0.74 (0.01) [0.38-1.79]  AUC=0.896 (0.001)  Brier=0.0246 (0.0002)  IPA=0.065
+    LM Cox, BLUP               O/E_KM=0.74 (0.01) [0.36-2.19]  O/E_cũ=0.79 (0.01) [0.38-2.31]  AUC=0.896 (0.001)  Brier=0.0245 (0.0002)  IPA=0.066
+    Cox eGFR nền             O/E_KM=0.59 (0.01) [0.29-1.42]  O/E_cũ=0.63 (0.01) [0.31-1.53]  AUC=0.896 (0.001)  Brier=0.0249 (0.0002)  IPA=0.051
+    pi_obs                     O/E=0.98 (0.01) [0.60-1.41]  AUC=0.918 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.918 (0.001)  Brier=0.0224 (0.0002)
+    eGFR gần nhất          AUC=0.896 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.20-2.48], O/E_cũ [0.22-2.59]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=653, nguy cơ KM=0.0534, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.40 (0.02) [0.87-2.59]  O/E_cũ=1.67 (0.02) [1.06-3.04]  AUC=0.940 (0.001)  Brier=0.0386 (0.0002)  IPA=0.236
+    pi (có tương quan chuỗi) O/E_KM=1.42 (0.02) [0.89-2.69]  O/E_cũ=1.68 (0.02) [1.08-3.16]  AUC=0.940 (0.001)  Brier=0.0387 (0.0002)  IPA=0.234
+    LM Cox, giá trị gần nhất O/E_KM=0.74 (0.01) [0.45-1.35]  O/E_cũ=0.89 (0.01) [0.56-1.55]  AUC=0.928 (0.001)  Brier=0.0384 (0.0002)  IPA=0.240
+    LM Cox, BLUP               O/E_KM=0.88 (0.01) [0.50-1.67]  O/E_cũ=1.06 (0.01) [0.64-1.97]  AUC=0.939 (0.001)  Brier=0.0373 (0.0002)  IPA=0.261
+    Cox eGFR nền             O/E_KM=0.97 (0.01) [0.53-2.07]  O/E_cũ=1.22 (0.02) [0.70-2.59]  AUC=0.894 (0.001)  Brier=0.0439 (0.0003)  IPA=0.130
+    pi_obs                     O/E=0.99 (0.01) [0.74-1.28]  AUC=0.950 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.950 (0.001)  Brier=0.0298 (0.0002)
+    eGFR gần nhất          AUC=0.928 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.53-2.96], O/E_cũ [0.67-3.32]
+  s=1: cỡ tập nguy cơ=865, biết tình trạng=396, nguy cơ KM=0.0552, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.31 (0.02) [0.79-2.43]  O/E_cũ=1.70 (0.02) [1.08-3.06]  AUC=0.945 (0.001)  Brier=0.0385 (0.0003)  IPA=0.260
+    pi (có tương quan chuỗi) O/E_KM=1.32 (0.02) [0.78-2.49]  O/E_cũ=1.72 (0.02) [1.09-3.16]  AUC=0.945 (0.001)  Brier=0.0386 (0.0003)  IPA=0.258
+    LM Cox, giá trị gần nhất O/E_KM=0.85 (0.01) [0.47-2.03]  O/E_cũ=1.12 (0.02) [0.64-2.53]  AUC=0.926 (0.001)  Brier=0.0397 (0.0003)  IPA=0.236
+    LM Cox, BLUP               O/E_KM=0.92 (0.01) [0.50-2.46]  O/E_cũ=1.23 (0.02) [0.72-3.14]  AUC=0.945 (0.001)  Brier=0.0381 (0.0003)  IPA=0.269
+    Cox eGFR nền             O/E_KM=1.11 (0.02) [0.56-3.01]  O/E_cũ=1.62 (0.03) [0.81-4.51]  AUC=0.880 (0.001)  Brier=0.0463 (0.0003)  IPA=0.111
+    pi_obs                     O/E=0.99 (0.01) [0.70-1.35]  AUC=0.962 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.962 (0.000)  Brier=0.0250 (0.0002)
+    eGFR gần nhất          AUC=0.926 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.32-2.86], O/E_cũ [0.54-3.56]
+
+--- sigma = 4
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=890, nguy cơ KM=0.0184, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=0.63 (0.01) [0.37-1.01]  O/E_cũ=0.66 (0.01) [0.39-1.08]  AUC=0.949 (0.001)  Brier=0.0163 (0.0001)  IPA=0.095
+    LM Cox, giá trị gần nhất O/E_KM=0.51 (0.01) [0.25-1.21]  O/E_cũ=0.54 (0.01) [0.27-1.26]  AUC=0.949 (0.001)  Brier=0.0167 (0.0001)  IPA=0.074
+    LM Cox, BLUP               O/E_KM=0.51 (0.01) [0.25-1.24]  O/E_cũ=0.54 (0.01) [0.26-1.30]  AUC=0.949 (0.001)  Brier=0.0167 (0.0001)  IPA=0.074
+    Cox eGFR nền             O/E_KM=0.43 (0.01) [0.21-0.97]  O/E_cũ=0.45 (0.01) [0.23-1.07]  AUC=0.949 (0.001)  Brier=0.0172 (0.0001)  IPA=0.044
+    pi_obs                     O/E=0.93 (0.01) [0.58-1.41]  AUC=0.960 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.960 (0.001)  Brier=0.0144 (0.0001)
+    eGFR gần nhất          AUC=0.949 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.00-1.42], O/E_cũ [0.00-1.51]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=649, nguy cơ KM=0.0384, không có lần đo trong cửa sổ=0.3
+    pi (mô hình tuyến tính) O/E_KM=0.90 (0.01) [0.59-1.38]  O/E_cũ=1.07 (0.01) [0.72-1.60]  AUC=0.966 (0.000)  Brier=0.0255 (0.0002)  IPA=0.309
+    LM Cox, giá trị gần nhất O/E_KM=0.68 (0.01) [0.39-1.38]  O/E_cũ=0.81 (0.01) [0.47-1.61]  AUC=0.961 (0.000)  Brier=0.0266 (0.0002)  IPA=0.278
+    LM Cox, BLUP               O/E_KM=0.74 (0.01) [0.42-1.54]  O/E_cũ=0.90 (0.01) [0.52-1.84]  AUC=0.966 (0.000)  Brier=0.0267 (0.0002)  IPA=0.275
+    Cox eGFR nền             O/E_KM=0.75 (0.01) [0.39-1.62]  O/E_cũ=0.94 (0.01) [0.51-2.03]  AUC=0.945 (0.001)  Brier=0.0305 (0.0002)  IPA=0.173
+    pi_obs                     O/E=0.96 (0.01) [0.69-1.30]  AUC=0.972 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.972 (0.000)  Brier=0.0197 (0.0001)
+    eGFR gần nhất          AUC=0.961 (0.000)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.25-1.74], O/E_cũ [0.32-1.97]
+  s=1: cỡ tập nguy cơ=872, biết tình trạng=396, nguy cơ KM=0.0437, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=0.91 (0.01) [0.58-1.40]  O/E_cũ=1.16 (0.01) [0.78-1.70]  AUC=0.966 (0.000)  Brier=0.0282 (0.0002)  IPA=0.324
+    LM Cox, giá trị gần nhất O/E_KM=0.85 (0.02) [0.41-2.44]  O/E_cũ=1.11 (0.02) [0.59-3.21]  AUC=0.959 (0.001)  Brier=0.0300 (0.0003)  IPA=0.281
+    LM Cox, BLUP               O/E_KM=0.87 (0.02) [0.43-2.45]  O/E_cũ=1.16 (0.02) [0.60-3.35]  AUC=0.966 (0.001)  Brier=0.0302 (0.0003)  IPA=0.276
+    Cox eGFR nền             O/E_KM=0.95 (0.02) [0.42-3.19]  O/E_cũ=1.36 (0.03) [0.64-4.21]  AUC=0.927 (0.001)  Brier=0.0357 (0.0003)  IPA=0.144
+    pi_obs                     O/E=0.96 (0.01) [0.68-1.31]  AUC=0.979 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.979 (0.000)  Brier=0.0177 (0.0001)
+    eGFR gần nhất          AUC=0.961 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.17-1.84], O/E_cũ [0.25-2.08]
+
+--- sigma = 10
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=893, nguy cơ KM=0.0337, không có lần đo trong cửa sổ=1.5
+    pi (mô hình tuyến tính) O/E_KM=1.33 (0.02) [0.74-2.81]  O/E_cũ=1.42 (0.02) [0.79-3.01]  AUC=0.845 (0.001)  Brier=0.0308 (0.0002)  IPA=0.053
+    LM Cox, giá trị gần nhất O/E_KM=0.77 (0.01) [0.44-1.61]  O/E_cũ=0.82 (0.01) [0.46-1.72]  AUC=0.845 (0.001)  Brier=0.0309 (0.0002)  IPA=0.051
+    LM Cox, BLUP               O/E_KM=0.84 (0.01) [0.46-1.98]  O/E_cũ=0.89 (0.01) [0.49-2.12]  AUC=0.845 (0.001)  Brier=0.0308 (0.0002)  IPA=0.053
+    Cox eGFR nền             O/E_KM=0.65 (0.01) [0.38-1.23]  O/E_cũ=0.70 (0.01) [0.40-1.30]  AUC=0.845 (0.001)  Brier=0.0312 (0.0002)  IPA=0.041
+    pi_obs                     O/E=0.99 (0.01) [0.67-1.33]  AUC=0.880 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.879 (0.001)  Brier=0.0285 (0.0002)
+    eGFR gần nhất          AUC=0.845 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.38-3.40], O/E_cũ [0.39-3.64]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=656, nguy cơ KM=0.0656, không có lần đo trong cửa sổ=0.3
+    pi (mô hình tuyến tính) O/E_KM=1.83 (0.02) [1.10-3.99]  O/E_cũ=2.19 (0.03) [1.36-4.74]  AUC=0.909 (0.001)  Brier=0.0511 (0.0003)  IPA=0.164
+    LM Cox, giá trị gần nhất O/E_KM=0.80 (0.01) [0.50-1.43]  O/E_cũ=0.95 (0.01) [0.61-1.69]  AUC=0.894 (0.001)  Brier=0.0495 (0.0003)  IPA=0.191
+    LM Cox, BLUP               O/E_KM=0.99 (0.01) [0.61-1.93]  O/E_cũ=1.19 (0.01) [0.75-2.29]  AUC=0.907 (0.001)  Brier=0.0476 (0.0003)  IPA=0.222
+    Cox eGFR nền             O/E_KM=1.10 (0.01) [0.67-2.18]  O/E_cũ=1.39 (0.02) [0.86-2.78]  AUC=0.843 (0.001)  Brier=0.0553 (0.0003)  IPA=0.096
+    pi_obs                     O/E=0.99 (0.01) [0.76-1.26]  AUC=0.925 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.925 (0.001)  Brier=0.0390 (0.0002)
+    eGFR gần nhất          AUC=0.894 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.77-4.59], O/E_cũ [0.96-4.86]
+  s=1: cỡ tập nguy cơ=861, biết tình trạng=396, nguy cơ KM=0.0664, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.68 (0.02) [1.00-3.77]  O/E_cũ=2.21 (0.03) [1.34-5.00]  AUC=0.920 (0.001)  Brier=0.0500 (0.0003)  IPA=0.193
+    LM Cox, giá trị gần nhất O/E_KM=0.86 (0.01) [0.49-2.18]  O/E_cũ=1.14 (0.02) [0.67-2.76]  AUC=0.893 (0.001)  Brier=0.0503 (0.0003)  IPA=0.187
+    LM Cox, BLUP               O/E_KM=0.96 (0.01) [0.56-2.29]  O/E_cũ=1.30 (0.02) [0.78-2.95]  AUC=0.918 (0.001)  Brier=0.0479 (0.0003)  IPA=0.227
+    Cox eGFR nền             O/E_KM=1.18 (0.02) [0.64-2.96]  O/E_cũ=1.74 (0.03) [0.98-4.21]  AUC=0.828 (0.001)  Brier=0.0570 (0.0003)  IPA=0.080
+    pi_obs                     O/E=0.98 (0.01) [0.73-1.26]  AUC=0.945 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.945 (0.001)  Brier=0.0322 (0.0002)
+    eGFR gần nhất          AUC=0.893 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.64-4.05], O/E_cũ [0.88-5.21]
+
+--- Khám 3 tháng/lần
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=930, nguy cơ KM=0.0342, không có lần đo trong cửa sổ=0.0
+    pi (mô hình tuyến tính) O/E_KM=1.33 (0.01) [0.82-2.21]  O/E_cũ=1.40 (0.02) [0.87-2.34]  AUC=0.899 (0.001)  Brier=0.0298 (0.0002)  IPA=0.097
+    LM Cox, giá trị gần nhất O/E_KM=0.80 (0.01) [0.46-1.85]  O/E_cũ=0.85 (0.01) [0.48-1.92]  AUC=0.899 (0.001)  Brier=0.0298 (0.0002)  IPA=0.096
+    LM Cox, BLUP               O/E_KM=0.90 (0.01) [0.48-2.15]  O/E_cũ=0.95 (0.02) [0.51-2.27]  AUC=0.899 (0.001)  Brier=0.0298 (0.0002)  IPA=0.096
+    Cox eGFR nền             O/E_KM=0.69 (0.01) [0.40-1.38]  O/E_cũ=0.73 (0.01) [0.42-1.46]  AUC=0.899 (0.001)  Brier=0.0300 (0.0002)  IPA=0.089
+    pi_obs                     O/E=0.98 (0.01) [0.67-1.33]  AUC=0.900 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.900 (0.001)  Brier=0.0288 (0.0002)
+    eGFR gần nhất          AUC=0.899 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.37-2.73], O/E_cũ [0.40-2.90]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=689, nguy cơ KM=0.0548, không có lần đo trong cửa sổ=0.0
+    pi (mô hình tuyến tính) O/E_KM=1.43 (0.01) [0.95-2.32]  O/E_cũ=1.69 (0.02) [1.13-2.66]  AUC=0.950 (0.001)  Brier=0.0375 (0.0002)  IPA=0.275
+    LM Cox, giá trị gần nhất O/E_KM=0.76 (0.01) [0.45-1.35]  O/E_cũ=0.91 (0.01) [0.55-1.63]  AUC=0.933 (0.001)  Brier=0.0383 (0.0002)  IPA=0.260
+    LM Cox, BLUP               O/E_KM=0.89 (0.01) [0.53-1.63]  O/E_cũ=1.06 (0.01) [0.66-1.85]  AUC=0.950 (0.001)  Brier=0.0359 (0.0002)  IPA=0.306
+    Cox eGFR nền             O/E_KM=1.05 (0.01) [0.62-2.00]  O/E_cũ=1.31 (0.02) [0.78-2.52]  AUC=0.896 (0.001)  Brier=0.0448 (0.0003)  IPA=0.134
+    pi_obs                     O/E=0.99 (0.01) [0.76-1.25]  AUC=0.955 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.955 (0.000)  Brier=0.0298 (0.0002)
+    eGFR gần nhất          AUC=0.933 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.48-2.74], O/E_cũ [0.63-3.04]
+  s=1: cỡ tập nguy cơ=896, biết tình trạng=428, nguy cơ KM=0.0508, không có lần đo trong cửa sổ=0.0
+    pi (mô hình tuyến tính) O/E_KM=1.25 (0.01) [0.80-2.06]  O/E_cũ=1.60 (0.02) [1.05-2.56]  AUC=0.951 (0.001)  Brier=0.0346 (0.0003)  IPA=0.280
+    LM Cox, giá trị gần nhất O/E_KM=0.82 (0.01) [0.44-1.83]  O/E_cũ=1.09 (0.02) [0.61-2.31]  AUC=0.923 (0.001)  Brier=0.0382 (0.0003)  IPA=0.207
+    LM Cox, BLUP               O/E_KM=0.88 (0.01) [0.48-2.03]  O/E_cũ=1.17 (0.02) [0.65-2.67]  AUC=0.950 (0.001)  Brier=0.0354 (0.0003)  IPA=0.266
+    Cox eGFR nền             O/E_KM=1.06 (0.02) [0.55-2.87]  O/E_cũ=1.53 (0.03) [0.82-3.95]  AUC=0.876 (0.001)  Brier=0.0434 (0.0003)  IPA=0.098
+    pi_obs                     O/E=0.99 (0.01) [0.71-1.31]  AUC=0.963 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.963 (0.000)  Brier=0.0237 (0.0002)
+    eGFR gần nhất          AUC=0.923 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.38-2.63], O/E_cũ [0.56-3.09]
+
+--- Khám 6 tháng/lần
+  s=0: cỡ tập nguy cơ=999, biết tình trạng=858, nguy cơ KM=0.0170, không có lần đo trong cửa sổ=17.6
+    pi (mô hình tuyến tính) O/E_KM=0.64 (0.01) [0.31-1.27]  O/E_cũ=0.68 (0.01) [0.33-1.37]  AUC=0.893 (0.001)  Brier=0.0162 (0.0002)  IPA=0.028
+    LM Cox, giá trị gần nhất O/E_KM=0.49 (0.01) [0.21-1.25]  O/E_cũ=0.52 (0.01) [0.23-1.31]  AUC=0.893 (0.001)  Brier=0.0166 (0.0002)  IPA=0.005
+    LM Cox, BLUP               O/E_KM=0.51 (0.01) [0.22-1.33]  O/E_cũ=0.54 (0.01) [0.23-1.40]  AUC=0.893 (0.001)  Brier=0.0166 (0.0002)  IPA=0.008
+    Cox eGFR nền             O/E_KM=0.42 (0.01) [0.18-0.96]  O/E_cũ=0.44 (0.01) [0.19-1.02]  AUC=0.893 (0.001)  Brier=0.0170 (0.0002)  IPA=-0.021
+    pi_obs                     O/E=0.97 (0.01) [0.52-1.53]  AUC=0.948 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.947 (0.001)  Brier=0.0136 (0.0001)
+    eGFR gần nhất          AUC=0.893 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.00-1.75], O/E_cũ [0.00-1.82]
+  s=0.5: cỡ tập nguy cơ=988, biết tình trạng=618, nguy cơ KM=0.0458, không có lần đo trong cửa sổ=3.3
+    pi (mô hình tuyến tính) O/E_KM=1.23 (0.02) [0.76-2.36]  O/E_cũ=1.46 (0.02) [0.91-2.72]  AUC=0.931 (0.001)  Brier=0.0346 (0.0002)  IPA=0.207
+    LM Cox, giá trị gần nhất O/E_KM=0.75 (0.01) [0.43-1.35]  O/E_cũ=0.89 (0.01) [0.51-1.61]  AUC=0.923 (0.001)  Brier=0.0344 (0.0002)  IPA=0.211
+    LM Cox, BLUP               O/E_KM=0.86 (0.01) [0.48-1.70]  O/E_cũ=1.03 (0.01) [0.58-2.02]  AUC=0.929 (0.001)  Brier=0.0342 (0.0002)  IPA=0.215
+    Cox eGFR nền             O/E_KM=0.87 (0.01) [0.48-1.86]  O/E_cũ=1.08 (0.02) [0.60-2.24]  AUC=0.893 (0.001)  Brier=0.0387 (0.0002)  IPA=0.114
+    pi_obs                     O/E=0.97 (0.01) [0.72-1.31]  AUC=0.951 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.951 (0.001)  Brier=0.0256 (0.0002)
+    eGFR gần nhất          AUC=0.923 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.35-2.90], O/E_cũ [0.46-3.32]
+  s=1: cỡ tập nguy cơ=842, biết tình trạng=368, nguy cơ KM=0.0569, không có lần đo trong cửa sổ=1.9
+    pi (mô hình tuyến tính) O/E_KM=1.28 (0.02) [0.77-2.48]  O/E_cũ=1.69 (0.02) [1.07-3.10]  AUC=0.944 (0.001)  Brier=0.0399 (0.0003)  IPA=0.257
+    LM Cox, giá trị gần nhất O/E_KM=0.87 (0.01) [0.45-2.08]  O/E_cũ=1.14 (0.02) [0.63-2.61]  AUC=0.933 (0.001)  Brier=0.0396 (0.0003)  IPA=0.261
+    LM Cox, BLUP               O/E_KM=0.97 (0.02) [0.51-2.30]  O/E_cũ=1.30 (0.02) [0.71-3.19]  AUC=0.943 (0.001)  Brier=0.0394 (0.0003)  IPA=0.266
+    Cox eGFR nền             O/E_KM=1.16 (0.02) [0.60-2.99]  O/E_cũ=1.72 (0.03) [0.89-4.53]  AUC=0.882 (0.001)  Brier=0.0476 (0.0003)  IPA=0.112
+    pi_obs                     O/E=0.98 (0.01) [0.73-1.29]  AUC=0.966 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.966 (0.000)  Brier=0.0247 (0.0002)
+    eGFR gần nhất          AUC=0.933 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.37-2.73], O/E_cũ [0.58-3.53]
+
+--- Tương quan psi = 0,25
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=893, nguy cơ KM=0.0272, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=0.92 (0.01) [0.54-1.76]  O/E_cũ=0.97 (0.01) [0.58-1.85]  AUC=0.900 (0.001)  Brier=0.0242 (0.0002)  IPA=0.085
+    pi (có tương quan chuỗi) O/E_KM=1.06 (0.02) [0.60-2.60]  O/E_cũ=1.12 (0.02) [0.64-2.75]  AUC=0.900 (0.001)  Brier=0.0242 (0.0002)  IPA=0.082
+    LM Cox, giá trị gần nhất O/E_KM=0.68 (0.01) [0.34-1.45]  O/E_cũ=0.72 (0.01) [0.37-1.55]  AUC=0.900 (0.001)  Brier=0.0246 (0.0002)  IPA=0.069
+    LM Cox, BLUP               O/E_KM=0.70 (0.01) [0.34-1.62]  O/E_cũ=0.75 (0.01) [0.37-1.74]  AUC=0.900 (0.001)  Brier=0.0246 (0.0002)  IPA=0.070
+    Cox eGFR nền             O/E_KM=0.56 (0.01) [0.29-1.09]  O/E_cũ=0.60 (0.01) [0.31-1.16]  AUC=0.900 (0.001)  Brier=0.0251 (0.0002)  IPA=0.052
+    pi_obs                     O/E=1.03 (0.01) [0.65-1.53]  AUC=0.921 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.921 (0.001)  Brier=0.0223 (0.0002)
+    eGFR gần nhất          AUC=0.900 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.00-2.54], O/E_cũ [0.00-2.51]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=655, nguy cơ KM=0.0554, không có lần đo trong cửa sổ=0.3
+    pi (mô hình tuyến tính) O/E_KM=1.26 (0.01) [0.80-2.16]  O/E_cũ=1.50 (0.02) [0.99-2.43]  AUC=0.933 (0.001)  Brier=0.0400 (0.0003)  IPA=0.235
+    pi (có tương quan chuỗi) O/E_KM=1.53 (0.02) [0.91-3.78]  O/E_cũ=1.82 (0.02) [1.12-4.34]  AUC=0.933 (0.001)  Brier=0.0413 (0.0003)  IPA=0.208
+    LM Cox, giá trị gần nhất O/E_KM=0.78 (0.01) [0.47-1.47]  O/E_cũ=0.93 (0.01) [0.58-1.73]  AUC=0.925 (0.001)  Brier=0.0395 (0.0002)  IPA=0.243
+    LM Cox, BLUP               O/E_KM=0.90 (0.01) [0.53-1.73]  O/E_cũ=1.08 (0.01) [0.67-2.12]  AUC=0.932 (0.001)  Brier=0.0392 (0.0002)  IPA=0.249
+    Cox eGFR nền             O/E_KM=0.96 (0.01) [0.56-2.01]  O/E_cũ=1.20 (0.02) [0.70-2.51]  AUC=0.892 (0.001)  Brier=0.0453 (0.0003)  IPA=0.133
+    pi_obs                     O/E=1.07 (0.01) [0.78-1.41]  AUC=0.944 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.944 (0.001)  Brier=0.0312 (0.0002)
+    eGFR gần nhất          AUC=0.925 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.49-2.75], O/E_cũ [0.63-2.92]
+  s=1: cỡ tập nguy cơ=866, biết tình trạng=398, nguy cơ KM=0.0587, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.15 (0.01) [0.72-2.01]  O/E_cũ=1.50 (0.02) [0.99-2.50]  AUC=0.938 (0.001)  Brier=0.0408 (0.0003)  IPA=0.260
+    pi (có tương quan chuỗi) O/E_KM=1.47 (0.02) [0.86-3.54]  O/E_cũ=1.90 (0.03) [1.14-4.60]  AUC=0.940 (0.001)  Brier=0.0421 (0.0003)  IPA=0.237
+    LM Cox, giá trị gần nhất O/E_KM=0.85 (0.01) [0.46-2.04]  O/E_cũ=1.10 (0.02) [0.62-2.55]  AUC=0.928 (0.001)  Brier=0.0414 (0.0003)  IPA=0.249
+    LM Cox, BLUP               O/E_KM=0.90 (0.01) [0.49-2.33]  O/E_cũ=1.20 (0.02) [0.66-3.00]  AUC=0.939 (0.001)  Brier=0.0410 (0.0003)  IPA=0.256
+    Cox eGFR nền             O/E_KM=1.08 (0.02) [0.53-3.06]  O/E_cũ=1.56 (0.03) [0.81-4.35]  AUC=0.873 (0.001)  Brier=0.0492 (0.0003)  IPA=0.108
+    pi_obs                     O/E=1.03 (0.01) [0.75-1.37]  AUC=0.959 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.959 (0.001)  Brier=0.0266 (0.0002)
+    eGFR gần nhất          AUC=0.928 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.35-2.42], O/E_cũ [0.51-2.77]
+
+--- Tương quan psi = 0,5
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=891, nguy cơ KM=0.0266, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=0.80 (0.01) [0.47-1.32]  O/E_cũ=0.85 (0.01) [0.50-1.40]  AUC=0.910 (0.001)  Brier=0.0235 (0.0002)  IPA=0.092
+    pi (có tương quan chuỗi) O/E_KM=1.06 (0.02) [0.58-2.30]  O/E_cũ=1.12 (0.02) [0.62-2.47]  AUC=0.911 (0.001)  Brier=0.0236 (0.0002)  IPA=0.089
+    LM Cox, giá trị gần nhất O/E_KM=0.66 (0.01) [0.33-1.54]  O/E_cũ=0.70 (0.01) [0.35-1.65]  AUC=0.910 (0.001)  Brier=0.0239 (0.0002)  IPA=0.077
+    LM Cox, BLUP               O/E_KM=0.67 (0.01) [0.32-1.58]  O/E_cũ=0.71 (0.01) [0.34-1.68]  AUC=0.910 (0.001)  Brier=0.0239 (0.0002)  IPA=0.077
+    Cox eGFR nền             O/E_KM=0.54 (0.01) [0.29-1.06]  O/E_cũ=0.57 (0.01) [0.32-1.12]  AUC=0.910 (0.001)  Brier=0.0244 (0.0002)  IPA=0.057
+    pi_obs                     O/E=1.06 (0.01) [0.71-1.51]  AUC=0.929 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.929 (0.001)  Brier=0.0215 (0.0002)
+    eGFR gần nhất          AUC=0.910 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.15-1.74], O/E_cũ [0.16-1.80]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=653, nguy cơ KM=0.0563, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.13 (0.01) [0.75-1.80]  O/E_cũ=1.34 (0.01) [0.92-2.07]  AUC=0.936 (0.001)  Brier=0.0397 (0.0002)  IPA=0.251
+    pi (có tương quan chuỗi) O/E_KM=1.63 (0.02) [0.92-4.19]  O/E_cũ=1.93 (0.03) [1.10-4.81]  AUC=0.937 (0.001)  Brier=0.0425 (0.0003)  IPA=0.199
+    LM Cox, giá trị gần nhất O/E_KM=0.79 (0.01) [0.47-1.45]  O/E_cũ=0.94 (0.01) [0.58-1.66]  AUC=0.931 (0.001)  Brier=0.0391 (0.0002)  IPA=0.263
+    LM Cox, BLUP               O/E_KM=0.89 (0.01) [0.52-1.66]  O/E_cũ=1.07 (0.01) [0.66-1.96]  AUC=0.936 (0.001)  Brier=0.0393 (0.0002)  IPA=0.258
+    Cox eGFR nền             O/E_KM=0.93 (0.01) [0.54-1.80]  O/E_cũ=1.16 (0.02) [0.68-2.18]  AUC=0.900 (0.001)  Brier=0.0453 (0.0003)  IPA=0.146
+    pi_obs                     O/E=1.12 (0.01) [0.83-1.46]  AUC=0.948 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.948 (0.001)  Brier=0.0309 (0.0002)
+    eGFR gần nhất          AUC=0.931 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.45-2.12], O/E_cũ [0.59-2.41]
+  s=1: cỡ tập nguy cơ=866, biết tình trạng=398, nguy cơ KM=0.0619, không có lần đo trong cửa sổ=0.1
+    pi (mô hình tuyến tính) O/E_KM=1.04 (0.01) [0.68-1.59]  O/E_cũ=1.36 (0.01) [0.94-1.98]  AUC=0.937 (0.001)  Brier=0.0421 (0.0003)  IPA=0.273
+    pi (có tương quan chuỗi) O/E_KM=1.62 (0.03) [0.89-4.33]  O/E_cũ=2.09 (0.03) [1.17-5.33]  AUC=0.942 (0.001)  Brier=0.0450 (0.0004)  IPA=0.224
+    LM Cox, giá trị gần nhất O/E_KM=0.89 (0.01) [0.46-2.20]  O/E_cũ=1.14 (0.02) [0.63-2.68]  AUC=0.934 (0.001)  Brier=0.0421 (0.0003)  IPA=0.274
+    LM Cox, BLUP               O/E_KM=0.94 (0.02) [0.49-2.52]  O/E_cũ=1.24 (0.02) [0.68-3.28]  AUC=0.940 (0.001)  Brier=0.0425 (0.0003)  IPA=0.267
+    Cox eGFR nền             O/E_KM=1.13 (0.02) [0.56-3.27]  O/E_cũ=1.63 (0.03) [0.84-4.69]  AUC=0.875 (0.001)  Brier=0.0515 (0.0003)  IPA=0.112
+    pi_obs                     O/E=1.06 (0.01) [0.79-1.38]  AUC=0.961 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.961 (0.000)  Brier=0.0271 (0.0002)
+    eGFR gần nhất          AUC=0.934 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.31-2.11], O/E_cũ [0.51-2.40]
+
+--- Lịch khám mang thông tin
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=896, nguy cơ KM=0.0283, không có lần đo trong cửa sổ=1.2
+    pi (mô hình tuyến tính) O/E_KM=1.09 (0.01) [0.60-1.92]  O/E_cũ=1.16 (0.01) [0.64-2.03]  AUC=0.910 (0.001)  Brier=0.0248 (0.0002)  IPA=0.098
+    LM Cox, giá trị gần nhất O/E_KM=0.78 (0.01) [0.42-1.59]  O/E_cũ=0.83 (0.01) [0.45-1.71]  AUC=0.910 (0.001)  Brier=0.0249 (0.0002)  IPA=0.094
+    LM Cox, BLUP               O/E_KM=0.89 (0.01) [0.45-2.11]  O/E_cũ=0.95 (0.02) [0.49-2.28]  AUC=0.910 (0.001)  Brier=0.0249 (0.0002)  IPA=0.094
+    Cox eGFR nền             O/E_KM=0.67 (0.01) [0.37-1.29]  O/E_cũ=0.71 (0.01) [0.39-1.39]  AUC=0.910 (0.001)  Brier=0.0251 (0.0002)  IPA=0.087
+    pi_obs                     O/E=0.91 (0.01) [0.58-1.30]  AUC=0.917 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.917 (0.001)  Brier=0.0235 (0.0002)
+    eGFR gần nhất          AUC=0.910 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.00-2.59], O/E_cũ [0.00-2.64]
+  s=0.5: cỡ tập nguy cơ=992, biết tình trạng=653, nguy cơ KM=0.0449, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.17 (0.01) [0.75-1.94]  O/E_cũ=1.39 (0.01) [0.90-2.23]  AUC=0.945 (0.001)  Brier=0.0315 (0.0002)  IPA=0.266
+    LM Cox, giá trị gần nhất O/E_KM=0.75 (0.01) [0.44-1.66]  O/E_cũ=0.91 (0.01) [0.55-1.89]  AUC=0.929 (0.001)  Brier=0.0329 (0.0002)  IPA=0.232
+    LM Cox, BLUP               O/E_KM=0.90 (0.01) [0.52-1.89]  O/E_cũ=1.08 (0.01) [0.63-2.22]  AUC=0.944 (0.001)  Brier=0.0310 (0.0002)  IPA=0.277
+    Cox eGFR nền             O/E_KM=1.09 (0.02) [0.60-2.66]  O/E_cũ=1.38 (0.02) [0.77-3.35]  AUC=0.895 (0.001)  Brier=0.0382 (0.0003)  IPA=0.109
+    pi_obs                     O/E=0.92 (0.01) [0.67-1.21]  AUC=0.954 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.954 (0.001)  Brier=0.0243 (0.0002)
+    eGFR gần nhất          AUC=0.929 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.36-2.49], O/E_cũ [0.44-2.93]
+  s=1: cỡ tập nguy cơ=869, biết tình trạng=397, nguy cơ KM=0.0449, không có lần đo trong cửa sổ=0.1
+    pi (mô hình tuyến tính) O/E_KM=1.02 (0.01) [0.59-1.80]  O/E_cũ=1.34 (0.01) [0.79-2.18]  AUC=0.948 (0.001)  Brier=0.0314 (0.0002)  IPA=0.268
+    LM Cox, giá trị gần nhất O/E_KM=0.80 (0.01) [0.39-2.34]  O/E_cũ=1.08 (0.02) [0.58-2.96]  AUC=0.921 (0.001)  Brier=0.0347 (0.0003)  IPA=0.191
+    LM Cox, BLUP               O/E_KM=0.87 (0.01) [0.44-2.51]  O/E_cũ=1.17 (0.02) [0.61-3.17]  AUC=0.948 (0.001)  Brier=0.0321 (0.0002)  IPA=0.251
+    Cox eGFR nền             O/E_KM=1.08 (0.02) [0.49-3.31]  O/E_cũ=1.57 (0.03) [0.75-4.67]  AUC=0.876 (0.001)  Brier=0.0392 (0.0003)  IPA=0.086
+    pi_obs                     O/E=0.92 (0.01) [0.63-1.27]  AUC=0.964 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.964 (0.001)  Brier=0.0205 (0.0002)
+    eGFR gần nhất          AUC=0.921 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.24-2.27], O/E_cũ [0.41-2.56]
+
+--- Quỹ đạo cong
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=892, nguy cơ KM=0.0266, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=0.94 (0.01) [0.57-1.70]  O/E_cũ=1.00 (0.01) [0.60-1.79]  AUC=0.897 (0.001)  Brier=0.0237 (0.0002)  IPA=0.081
+    LM Cox, giá trị gần nhất O/E_KM=0.69 (0.01) [0.37-1.39]  O/E_cũ=0.73 (0.01) [0.39-1.48]  AUC=0.897 (0.001)  Brier=0.0241 (0.0002)  IPA=0.067
+    LM Cox, BLUP               O/E_KM=0.73 (0.01) [0.38-1.71]  O/E_cũ=0.78 (0.01) [0.40-1.80]  AUC=0.897 (0.001)  Brier=0.0240 (0.0002)  IPA=0.069
+    Cox eGFR nền             O/E_KM=0.57 (0.01) [0.31-1.13]  O/E_cũ=0.61 (0.01) [0.33-1.21]  AUC=0.897 (0.001)  Brier=0.0245 (0.0002)  IPA=0.053
+    pi_obs                     O/E=0.96 (0.01) [0.63-1.37]  AUC=0.919 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.919 (0.001)  Brier=0.0220 (0.0002)
+    eGFR gần nhất          AUC=0.897 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.17-2.27], O/E_cũ [0.19-2.40]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=653, nguy cơ KM=0.0525, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.28 (0.01) [0.82-2.12]  O/E_cũ=1.53 (0.02) [1.03-2.51]  AUC=0.938 (0.001)  Brier=0.0379 (0.0002)  IPA=0.237
+    LM Cox, giá trị gần nhất O/E_KM=0.73 (0.01) [0.45-1.34]  O/E_cũ=0.88 (0.01) [0.55-1.56]  AUC=0.927 (0.001)  Brier=0.0381 (0.0002)  IPA=0.232
+    LM Cox, BLUP               O/E_KM=0.87 (0.01) [0.49-1.64]  O/E_cũ=1.05 (0.01) [0.62-1.97]  AUC=0.937 (0.001)  Brier=0.0370 (0.0002)  IPA=0.255
+    Cox eGFR nền             O/E_KM=0.94 (0.01) [0.52-1.93]  O/E_cũ=1.19 (0.02) [0.66-2.44]  AUC=0.892 (0.001)  Brier=0.0433 (0.0002)  IPA=0.128
+    pi_obs                     O/E=0.97 (0.01) [0.75-1.25]  AUC=0.949 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.949 (0.001)  Brier=0.0296 (0.0002)
+    eGFR gần nhất          AUC=0.927 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.48-2.51], O/E_cũ [0.59-2.96]
+  s=1: cỡ tập nguy cơ=867, biết tình trạng=397, nguy cơ KM=0.0561, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.21 (0.01) [0.78-2.15]  O/E_cũ=1.58 (0.02) [1.06-2.64]  AUC=0.941 (0.001)  Brier=0.0394 (0.0003)  IPA=0.256
+    LM Cox, giá trị gần nhất O/E_KM=0.85 (0.01) [0.44-2.07]  O/E_cũ=1.11 (0.02) [0.59-2.57]  AUC=0.923 (0.001)  Brier=0.0411 (0.0003)  IPA=0.223
+    LM Cox, BLUP               O/E_KM=0.91 (0.01) [0.49-2.17]  O/E_cũ=1.21 (0.02) [0.68-2.76]  AUC=0.941 (0.001)  Brier=0.0394 (0.0003)  IPA=0.256
+    Cox eGFR nền             O/E_KM=1.08 (0.02) [0.54-2.86]  O/E_cũ=1.56 (0.03) [0.80-4.15]  AUC=0.874 (0.001)  Brier=0.0474 (0.0003)  IPA=0.104
+    pi_obs                     O/E=0.98 (0.01) [0.72-1.30]  AUC=0.960 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.960 (0.001)  Brier=0.0258 (0.0002)
+    eGFR gần nhất          AUC=0.923 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.38-2.51], O/E_cũ [0.57-3.11]
+
+--- Quỹ đạo cong, sd2 = 1,0
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=892, nguy cơ KM=0.0271, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=0.88 (0.01) [0.51-1.48]  O/E_cũ=0.94 (0.01) [0.55-1.56]  AUC=0.896 (0.001)  Brier=0.0242 (0.0002)  IPA=0.082
+    LM Cox, giá trị gần nhất O/E_KM=0.71 (0.01) [0.38-1.56]  O/E_cũ=0.76 (0.01) [0.41-1.67]  AUC=0.896 (0.001)  Brier=0.0245 (0.0002)  IPA=0.069
+    LM Cox, BLUP               O/E_KM=0.75 (0.01) [0.39-1.84]  O/E_cũ=0.80 (0.01) [0.42-1.95]  AUC=0.896 (0.001)  Brier=0.0245 (0.0002)  IPA=0.071
+    Cox eGFR nền             O/E_KM=0.59 (0.01) [0.33-1.27]  O/E_cũ=0.63 (0.01) [0.35-1.33]  AUC=0.896 (0.001)  Brier=0.0248 (0.0002)  IPA=0.057
+    pi_obs                     O/E=0.98 (0.01) [0.64-1.39]  AUC=0.918 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.918 (0.001)  Brier=0.0224 (0.0002)
+    eGFR gần nhất          AUC=0.896 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.17-1.89], O/E_cũ [0.18-2.00]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=654, nguy cơ KM=0.0532, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.17 (0.01) [0.76-1.87]  O/E_cũ=1.41 (0.01) [0.94-2.27]  AUC=0.938 (0.001)  Brier=0.0381 (0.0002)  IPA=0.242
+    LM Cox, giá trị gần nhất O/E_KM=0.76 (0.01) [0.47-1.43]  O/E_cũ=0.91 (0.01) [0.56-1.64]  AUC=0.928 (0.001)  Brier=0.0382 (0.0002)  IPA=0.241
+    LM Cox, BLUP               O/E_KM=0.89 (0.01) [0.55-1.69]  O/E_cũ=1.08 (0.01) [0.67-2.00]  AUC=0.937 (0.001)  Brier=0.0373 (0.0002)  IPA=0.258
+    Cox eGFR nền             O/E_KM=0.97 (0.01) [0.58-2.09]  O/E_cũ=1.22 (0.02) [0.72-2.64]  AUC=0.892 (0.001)  Brier=0.0439 (0.0002)  IPA=0.128
+    pi_obs                     O/E=0.97 (0.01) [0.74-1.22]  AUC=0.949 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.949 (0.001)  Brier=0.0300 (0.0002)
+    eGFR gần nhất          AUC=0.928 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.41-2.27], O/E_cũ [0.52-2.57]
+  s=1: cỡ tập nguy cơ=866, biết tình trạng=395, nguy cơ KM=0.0569, không có lần đo trong cửa sổ=0.1
+    pi (mô hình tuyến tính) O/E_KM=1.10 (0.01) [0.67-1.89]  O/E_cũ=1.45 (0.02) [0.92-2.36]  AUC=0.940 (0.001)  Brier=0.0398 (0.0003)  IPA=0.256
+    LM Cox, giá trị gần nhất O/E_KM=0.84 (0.01) [0.47-1.94]  O/E_cũ=1.10 (0.02) [0.65-2.50]  AUC=0.924 (0.001)  Brier=0.0413 (0.0003)  IPA=0.229
+    LM Cox, BLUP               O/E_KM=0.90 (0.01) [0.49-2.12]  O/E_cũ=1.20 (0.02) [0.69-2.70]  AUC=0.941 (0.001)  Brier=0.0396 (0.0003)  IPA=0.259
+    Cox eGFR nền             O/E_KM=1.08 (0.02) [0.52-2.70]  O/E_cũ=1.57 (0.03) [0.79-3.92]  AUC=0.875 (0.001)  Brier=0.0479 (0.0003)  IPA=0.106
+    pi_obs                     O/E=0.95 (0.01) [0.68-1.31]  AUC=0.960 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.960 (0.001)  Brier=0.0260 (0.0002)
+    eGFR gần nhất          AUC=0.924 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.32-2.34], O/E_cũ [0.47-2.82]
+
+--- Huấn luyện N = 1000
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=891, nguy cơ KM=0.0270, không có lần đo trong cửa sổ=1.5
+    pi (mô hình tuyến tính) O/E_KM=1.06 (0.01) [0.65-1.58]  O/E_cũ=1.13 (0.01) [0.70-1.67]  AUC=0.896 (0.001)  Brier=0.0240 (0.0002)  IPA=0.085
+    LM Cox, giá trị gần nhất O/E_KM=0.64 (0.01) [0.38-0.99]  O/E_cũ=0.68 (0.01) [0.41-1.06]  AUC=0.896 (0.001)  Brier=0.0243 (0.0002)  IPA=0.072
+    LM Cox, BLUP               O/E_KM=0.66 (0.01) [0.39-1.08]  O/E_cũ=0.71 (0.01) [0.41-1.15]  AUC=0.896 (0.001)  Brier=0.0243 (0.0002)  IPA=0.074
+    Cox eGFR nền             O/E_KM=0.55 (0.01) [0.33-0.83]  O/E_cũ=0.58 (0.01) [0.35-0.89]  AUC=0.896 (0.001)  Brier=0.0247 (0.0002)  IPA=0.057
+    pi_obs                     O/E=1.00 (0.01) [0.66-1.39]  AUC=0.919 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.919 (0.001)  Brier=0.0222 (0.0002)
+    eGFR gần nhất          AUC=0.896 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.23-2.29], O/E_cũ [0.25-2.38]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=652, nguy cơ KM=0.0526, không có lần đo trong cửa sổ=0.2
+    pi (mô hình tuyến tính) O/E_KM=1.42 (0.01) [1.03-1.92]  O/E_cũ=1.69 (0.01) [1.25-2.24]  AUC=0.939 (0.001)  Brier=0.0379 (0.0002)  IPA=0.239
+    LM Cox, giá trị gần nhất O/E_KM=0.73 (0.01) [0.52-1.03]  O/E_cũ=0.88 (0.01) [0.65-1.20]  AUC=0.928 (0.001)  Brier=0.0372 (0.0002)  IPA=0.253
+    LM Cox, BLUP               O/E_KM=0.84 (0.01) [0.59-1.20]  O/E_cũ=1.02 (0.01) [0.74-1.43]  AUC=0.938 (0.001)  Brier=0.0366 (0.0002)  IPA=0.265
+    Cox eGFR nền             O/E_KM=0.91 (0.01) [0.63-1.34]  O/E_cũ=1.16 (0.01) [0.81-1.67]  AUC=0.894 (0.001)  Brier=0.0429 (0.0002)  IPA=0.137
+    pi_obs                     O/E=1.00 (0.01) [0.77-1.27]  AUC=0.950 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.950 (0.001)  Brier=0.0293 (0.0002)
+    eGFR gần nhất          AUC=0.928 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.58-2.39], O/E_cũ [0.71-2.75]
+  s=1: cỡ tập nguy cơ=865, biết tình trạng=395, nguy cơ KM=0.0555, không có lần đo trong cửa sổ=0.1
+    pi (mô hình tuyến tính) O/E_KM=1.34 (0.01) [0.91-1.85]  O/E_cũ=1.74 (0.01) [1.29-2.31]  AUC=0.945 (0.001)  Brier=0.0384 (0.0003)  IPA=0.266
+    LM Cox, giá trị gần nhất O/E_KM=0.83 (0.01) [0.56-1.26]  O/E_cũ=1.11 (0.01) [0.77-1.60]  AUC=0.925 (0.001)  Brier=0.0391 (0.0003)  IPA=0.252
+    LM Cox, BLUP               O/E_KM=0.89 (0.01) [0.59-1.34]  O/E_cũ=1.20 (0.01) [0.83-1.75]  AUC=0.945 (0.001)  Brier=0.0379 (0.0003)  IPA=0.276
+    Cox eGFR nền             O/E_KM=1.07 (0.01) [0.68-1.69]  O/E_cũ=1.56 (0.01) [1.03-2.33]  AUC=0.881 (0.001)  Brier=0.0459 (0.0003)  IPA=0.122
+    pi_obs                     O/E=1.01 (0.01) [0.75-1.32]  AUC=0.962 (0.000)  AUC (chỉ người có lần đo trong cửa sổ)=0.962 (0.000)  Brier=0.0252 (0.0002)
+    eGFR gần nhất          AUC=0.925 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.39-2.50], O/E_cũ [0.67-2.97]
+
+--- Huấn luyện trên nhóm đã chọn
+  s=0: cỡ tập nguy cơ=1000, biết tình trạng=891, nguy cơ KM=0.0274, không có lần đo trong cửa sổ=1.4
+    pi (mô hình tuyến tính) O/E_KM=1.08 (0.02) [0.60-2.21]  O/E_cũ=1.15 (0.02) [0.63-2.39]  AUC=0.897 (0.001)  Brier=0.0244 (0.0002)  IPA=0.082
+    LM Cox, giá trị gần nhất O/E_KM=1.06 (0.03) [0.41-4.01]  O/E_cũ=1.13 (0.03) [0.43-4.27]  AUC=0.888 (0.003)  Brier=0.0250 (0.0002)  IPA=0.061
+    LM Cox, BLUP               O/E_KM=1.07 (0.03) [0.40-4.20]  O/E_cũ=1.13 (0.03) [0.42-4.39]  AUC=0.888 (0.003)  Brier=0.0252 (0.0002)  IPA=0.052
+    Cox eGFR nền             O/E_KM=1.06 (0.03) [0.41-4.17]  O/E_cũ=1.13 (0.03) [0.43-4.30]  AUC=0.888 (0.003)  Brier=0.0251 (0.0002)  IPA=0.057
+    pi_obs                     O/E=1.39 (0.01) [0.87-2.14]  AUC=0.917 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.917 (0.001)  Brier=0.0228 (0.0002)
+    eGFR gần nhất          AUC=0.897 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.16-2.80], O/E_cũ [0.17-2.92]
+  s=0.5: cỡ tập nguy cơ=996, biết tình trạng=652, nguy cơ KM=0.0530, không có lần đo trong cửa sổ=0.3
+    pi (mô hình tuyến tính) O/E_KM=1.22 (0.02) [0.75-2.31]  O/E_cũ=1.45 (0.02) [0.91-2.66]  AUC=0.939 (0.001)  Brier=0.0372 (0.0002)  IPA=0.259
+    LM Cox, giá trị gần nhất O/E_KM=1.08 (0.02) [0.59-3.00]  O/E_cũ=1.25 (0.02) [0.72-3.47]  AUC=0.928 (0.001)  Brier=0.0387 (0.0003)  IPA=0.228
+    LM Cox, BLUP               O/E_KM=1.07 (0.02) [0.60-2.91]  O/E_cũ=1.23 (0.02) [0.69-3.21]  AUC=0.937 (0.001)  Brier=0.0375 (0.0003)  IPA=0.252
+    Cox eGFR nền             O/E_KM=1.06 (0.02) [0.57-3.19]  O/E_cũ=1.31 (0.02) [0.70-3.96]  AUC=0.894 (0.001)  Brier=0.0441 (0.0003)  IPA=0.120
+    pi_obs                     O/E=1.10 (0.01) [0.80-1.45]  AUC=0.950 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.950 (0.001)  Brier=0.0297 (0.0002)
+    eGFR gần nhất          AUC=0.929 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.40-3.04], O/E_cũ [0.56-3.52]
+  s=1: cỡ tập nguy cơ=865, biết tình trạng=395, nguy cơ KM=0.0548, không có lần đo trong cửa sổ=0.1
+    pi (mô hình tuyến tính) O/E_KM=1.06 (0.01) [0.62-2.05]  O/E_cũ=1.38 (0.02) [0.86-2.40]  AUC=0.944 (0.001)  Brier=0.0374 (0.0003)  IPA=0.277
+    LM Cox, giá trị gần nhất O/E_KM=1.08 (0.02) [0.51-4.99]  O/E_cũ=1.34 (0.03) [0.71-5.62]  AUC=0.921 (0.002)  Brier=0.0407 (0.0004)  IPA=0.212
+    LM Cox, BLUP               O/E_KM=1.09 (0.02) [0.55-4.21]  O/E_cũ=1.34 (0.02) [0.72-4.78]  AUC=0.939 (0.002)  Brier=0.0386 (0.0004)  IPA=0.253
+    Cox eGFR nền             O/E_KM=1.09 (0.02) [0.53-4.37]  O/E_cũ=1.54 (0.03) [0.73-5.81]  AUC=0.875 (0.002)  Brier=0.0471 (0.0004)  IPA=0.089
+    pi_obs                     O/E=0.98 (0.01) [0.67-1.40]  AUC=0.962 (0.001)  AUC (chỉ người có lần đo trong cửa sổ)=0.962 (0.001)  Brier=0.0250 (0.0002)
+    eGFR gần nhất          AUC=0.926 (0.001)
+    Tập đánh giá nhỏ (150 người), pi: O/E_KM [0.33-2.54], O/E_cũ [0.53-3.07]
+
+=== Bảng C. Xác nhận nhầm, độ trễ, và so sánh với dữ liệu (tập kiểm tra, có kiểm duyệt) ===
+Dữ liệu: tích lũy KM quy tắc A 1 năm 1,5%, 2 năm 5,5%; tỷ suất 3,33/100 năm-người; theo dõi trung vị 1,89 năm
+Cơ sở                       nhầm A=0.0204 (0.0002) B=0.0399 (0.0003) | xác nhận được A=0.58 B=0.76 | trễ trung vị A=173 B=132 ngày | trước T* (A)=0.22 | KM 1 năm=0.027 2 năm=0.081 | tỷ suất=4.15 | theo dõi trung vị=1.78
+sigma = 4                      nhầm A=0.0080 (0.0001) B=0.0154 (0.0002) | xác nhận được A=0.60 B=0.74 | trễ trung vị A=205 B=172 ngày | trước T* (A)=0.14 | KM 1 năm=0.018 2 năm=0.061 | tỷ suất=3.16 | theo dõi trung vị=1.78
+sigma = 10                     nhầm A=0.0329 (0.0002) B=0.0649 (0.0003) | xác nhận được A=0.57 B=0.77 | trễ trung vị A=150 B=124 ngày | trước T* (A)=0.26 | KM 1 năm=0.034 2 năm=0.098 | tỷ suất=5.03 | theo dõi trung vị=1.78
+Khám 3 tháng/lần           nhầm A=0.0217 (0.0002) B=0.0658 (0.0004) | xác nhận được A=0.62 B=0.89 | trễ trung vị A=144 B=54 ngày | trước T* (A)=0.26 | KM 1 năm=0.034 2 năm=0.083 | tỷ suất=4.36 | theo dõi trung vị=1.85
+Khám 6 tháng/lần           nhầm A=0.0165 (0.0002) B=0.0271 (0.0002) | xác nhận được A=0.52 B=0.66 | trễ trung vị A=209 B=192 ngày | trước T* (A)=0.17 | KM 1 năm=0.017 2 năm=0.073 | tỷ suất=3.63 | theo dõi trung vị=1.71
+Tương quan psi = 0,25        nhầm A=0.0241 (0.0002) B=0.0391 (0.0003) | xác nhận được A=0.58 B=0.73 | trễ trung vị A=158 B=136 ngày | trước T* (A)=0.23 | KM 1 năm=0.027 2 năm=0.084 | tỷ suất=4.31 | theo dõi trung vị=1.78
+Tương quan psi = 0,5         nhầm A=0.0266 (0.0002) B=0.0385 (0.0003) | xác nhận được A=0.59 B=0.70 | trễ trung vị A=154 B=137 ngày | trước T* (A)=0.25 | KM 1 năm=0.027 2 năm=0.087 | tỷ suất=4.43 | theo dõi trung vị=1.78
+Lịch khám mang thông tin   nhầm A=0.0130 (0.0002) B=0.0480 (0.0003) | xác nhận được A=0.55 B=0.85 | trễ trung vị A=180 B=80 ngày | trước T* (A)=0.21 | KM 1 năm=0.028 2 năm=0.072 | tỷ suất=3.74 | theo dõi trung vị=1.79
+Quỹ đạo cong              nhầm A=0.0194 (0.0002) B=0.0376 (0.0003) | xác nhận được A=0.57 B=0.75 | trễ trung vị A=165 B=131 ngày | trước T* (A)=0.22 | KM 1 năm=0.027 2 năm=0.081 | tỷ suất=4.19 | theo dõi trung vị=1.78
+Quỹ đạo cong, sd2 = 1,0   nhầm A=0.0188 (0.0002) B=0.0366 (0.0003) | xác nhận được A=0.57 B=0.74 | trễ trung vị A=165 B=130 ngày | trước T* (A)=0.20 | KM 1 năm=0.027 2 năm=0.082 | tỷ suất=4.33 | theo dõi trung vị=1.78
+Huấn luyện N = 1000        nhầm A=0.0196 (0.0002) B=0.0390 (0.0003) | xác nhận được A=0.58 B=0.77 | trễ trung vị A=170 B=131 ngày | trước T* (A)=0.22 | KM 1 năm=0.027 2 năm=0.081 | tỷ suất=4.12 | theo dõi trung vị=1.78
+Huấn luyện trên nhóm đã chọn nhầm A=0.0205 (0.0002) B=0.0395 (0.0003) | xác nhận được A=0.58 B=0.76 | trễ trung vị A=169 B=133 ngày | trước T* (A)=0.22 | KM 1 năm=0.027 2 năm=0.081 | tỷ suất=4.14 | theo dõi trung vị=1.78
+
+=== Bảng G. Khoảng tin cậy cho pi (phương pháp delta): độ phủ theo khoảng của pi thật ===
+--- Cơ sở: tong=500, thanh_cong=481, loi=0, khong_co_apVar=19
+   s=0   [1e-4, 0,01)   n= 73290  độ phủ=0.959  độ rộng TB=0.0037  độ lệch TB=-0.00004
+   s=0   [0,01, 0,1)    n= 65051  độ phủ=0.952  độ rộng TB=0.0415  độ lệch TB=-0.00062
+   s=0   [0,1, 1)       n= 23786  độ phủ=0.949  độ rộng TB=0.1134  độ lệch TB=-0.00119
+   s=0   E: độ phủ=0.946 | se(E)/căn E (500 người)=0.76 | (150 người)=0.42
+   s=0.5 [1e-4, 0,01)   n= 60419  độ phủ=0.954  độ rộng TB=0.0067  độ lệch TB=0.00004
+   s=0.5 [0,01, 0,1)    n= 51064  độ phủ=0.952  độ rộng TB=0.0543  độ lệch TB=-0.00089
+   s=0.5 [0,1, 1)       n= 34519  độ phủ=0.957  độ rộng TB=0.1549  độ lệch TB=-0.00189
+   s=0.5 E: độ phủ=0.956 | se(E)/căn E (500 người)=0.90 | (150 người)=0.50
+   s=1   [1e-4, 0,01)   n= 53469  độ phủ=0.953  độ rộng TB=0.0133  độ lệch TB=0.00018
+   s=1   [0,01, 0,1)    n= 41244  độ phủ=0.961  độ rộng TB=0.0735  độ lệch TB=-0.00105
+   s=1   [0,1, 1)       n= 42632  độ phủ=0.968  độ rộng TB=0.1834  độ lệch TB=-0.00217
+   s=1   E: độ phủ=0.963 | se(E)/căn E (500 người)=0.99 | (150 người)=0.56
+--- Huấn luyện N = 1000: tong=500, thanh_cong=470, loi=0, khong_co_apVar=30
+   s=0   [1e-4, 0,01)   n= 71648  độ phủ=0.938  độ rộng TB=0.0015  độ lệch TB=-0.00004
+   s=0   [0,01, 0,1)    n= 63864  độ phủ=0.936  độ rộng TB=0.0175  độ lệch TB=-0.00062
+   s=0   [0,1, 1)       n= 23127  độ phủ=0.939  độ rộng TB=0.0482  độ lệch TB=-0.00172
+   s=0   E: độ phủ=0.938 | se(E)/căn E (500 người)=0.32 | (150 người)=0.18
+   s=0.5 [1e-4, 0,01)   n= 59560  độ phủ=0.940  độ rộng TB=0.0023  độ lệch TB=-0.00004
+   s=0.5 [0,01, 0,1)    n= 49931  độ phủ=0.937  độ rộng TB=0.0222  độ lệch TB=-0.00075
+   s=0.5 [0,1, 1)       n= 33602  độ phủ=0.935  độ rộng TB=0.0654  độ lệch TB=-0.00230
+   s=0.5 E: độ phủ=0.934 | se(E)/căn E (500 người)=0.38 | (150 người)=0.21
+   s=1   [1e-4, 0,01)   n= 52486  độ phủ=0.953  độ rộng TB=0.0035  độ lệch TB=-0.00003
+   s=1   [0,01, 0,1)    n= 40428  độ phủ=0.943  độ rộng TB=0.0284  độ lệch TB=-0.00082
+   s=1   [0,1, 1)       n= 41543  độ phủ=0.938  độ rộng TB=0.0760  độ lệch TB=-0.00253
+   s=1   E: độ phủ=0.932 | se(E)/căn E (500 người)=0.42 | (150 người)=0.24
+--- Huấn luyện trên nhóm đã chọn: tong=500, thanh_cong=489, loi=0, khong_co_apVar=11
+   s=0   [1e-4, 0,01)   n= 74829  độ phủ=0.933  độ rộng TB=0.0039  độ lệch TB=-0.00036
+   s=0   [0,01, 0,1)    n= 66175  độ phủ=0.947  độ rộng TB=0.0486  độ lệch TB=-0.00125
+   s=0   [0,1, 1)       n= 24104  độ phủ=0.926  độ rộng TB=0.1443  độ lệch TB=0.01160
+   s=0   E: độ phủ=0.941 | se(E)/căn E (500 người)=0.90 | (150 người)=0.50
+   s=0.5 [1e-4, 0,01)   n= 61970  độ phủ=0.949  độ rộng TB=0.0087  độ lệch TB=0.00046
+   s=0.5 [0,01, 0,1)    n= 51721  độ phủ=0.941  độ rộng TB=0.0702  độ lệch TB=0.00585
+   s=0.5 [0,1, 1)       n= 34891  độ phủ=0.866  độ rộng TB=0.2166  độ lệch TB=0.04690
+   s=0.5 E: độ phủ=0.896 | se(E)/căn E (500 người)=1.09 | (150 người)=0.61
+   s=1   [1e-4, 0,01)   n= 54555  độ phủ=0.920  độ rộng TB=0.0169  độ lệch TB=0.00116
+   s=1   [0,01, 0,1)    n= 41700  độ phủ=0.899  độ rộng TB=0.0989  độ lệch TB=0.01230
+   s=1   [0,1, 1)       n= 43308  độ phủ=0.816  độ rộng TB=0.2644  độ lệch TB=0.07280
+   s=1   E: độ phủ=0.783 | se(E)/căn E (500 người)=1.20 | (150 người)=0.67
+
+=== Bảng F. Giả định tỷ lệ nguy cơ ===
+      N fu sd1   B B_ok tu_choi_T    ev_T rat_T hr10_T tu_choi_A   ev_A rat_A hr10_A
+1   150  3 0.0 500  490    0.0204    5.89 0.863  0.110     0.026   13.4 0.855  0.144
+2  1000  3 0.0 500  500    0.0200   39.04 0.920  0.135     0.078   90.7 0.888  0.162
+3  5000  3 0.0 200  200    0.0850  196.91 0.924  0.136     0.405  453.0 0.875  0.166
+4   150 10 0.0 500  500    0.0480   32.44 0.851  0.190     0.156   45.0 0.768  0.228
+5  1000 10 0.0 500  500    0.4140  213.71 0.827  0.199     0.818  297.0 0.778  0.234
+6  5000 10 0.0 200  200    1.0000 1072.15 0.824  0.200     1.000 1487.9 0.779  0.235
+7   150  3 2.8 500  500    0.0800   14.35 0.710  0.268     0.090   17.4 0.724  0.207
+8  1000  3 2.8 500  500    0.7440   95.15 0.633  0.284     0.564  115.2 0.720  0.221
+9  5000  3 2.8 200  200    1.0000  476.12 0.623  0.284     1.000  577.2 0.718  0.223
+10  150 10 2.8 500  500    0.9180   51.55 0.255  0.599     0.970   58.6 0.297  0.515
+11 1000 10 2.8 500  500    1.0000  341.06 0.241  0.608     1.000  386.8 0.281  0.524
+12 5000 10 2.8 200  200    1.0000 1710.72 0.240  0.608     1.000 1941.6 0.280  0.524
+
+=== Bảng H. Cox khi có độ dốc ngẫu nhiên: giới hạn, hàm nguy cơ, điểm cắt nhau ===
+$gioi_han
+    Y0    h0_ct   h0_so kappa_ct kappa_so
+h0  62 0.118097 0.11816    2.899    2.897
+h01 65 0.074357 0.07441    3.495    3.492
+h02 70 0.027647 0.02768    4.735    4.729
+h03 80 0.001347 0.00135    7.846    7.829
+
+$H
+      Y0
+t            62       65       70       75       80
+  0.25 0.150236 0.099440 0.040544 0.011980 0.002441
+  0.5  0.164627 0.114638 0.051458 0.016993 0.003920
+  1    0.181814 0.139477 0.075638 0.031425 0.009507
+  2    0.170988 0.152307 0.111540 0.068030 0.033391
+  3    0.135112 0.131809 0.116054 0.089797 0.059959
+  5    0.077221 0.082304 0.086615 0.083909 0.074439
+  10   0.025807 0.029374 0.035291 0.040151 0.043129
+  20   0.007192 0.008419 0.010715 0.013057 0.015152
+  40   0.001876 0.002223 0.002902 0.003644 0.004372
+
+$cat_nhau
+  Y0_1 Y0_2 t_cat_nhau
+1   62   70      3.907
+2   65   70      4.217
+3   65   80      5.543
+4   70   80      6.286
+
+$kiem_tra_S
+      t   S_mc   S_ct
+[1,]  1 0.7657 0.7637
+[2,]  3 0.5701 0.5695
+[3,] 10 0.3606 0.3593
+
